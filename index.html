@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sajiya | Social Media, SEO & Digital Marketing Portfolio</title>
+<meta name="description" content="Sajiya — social media and digital marketing. Instagram strategy, reels, SEO blogs, Meta ads and web work for Trip Trek India.">
+<meta property="og:title" content="Sajiya | Social Media & Digital Marketing Portfolio">
+<meta property="og:description" content="Instagram strategy, reels, SEO blogs, Meta ads and web work — told as a thread.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E6; --paper:#FFFBF4; --sand:#EFE4D2; --ink:#2B2622; --muted:#6E645B;
+  --clay:#C8553D; --clay-soft:#F3D9CF; --sage:#6B8F71; --sage-soft:#DCE7DA;
+  --river:#3E7C8C; --river-soft:#D5E8EC; --gold:#D9A441; --line:#E3D6C2;
+  --radius:18px; --shadow:0 10px 30px -12px rgba(76,52,30,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;font-weight:600}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{position:relative;z-index:2;padding:96px 0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+
+/* ripple canvas + cursor leaf */
+#water{position:fixed;inset:0;z-index:1;pointer-events:none}
+#leaf{position:fixed;left:0;top:0;width:26px;height:26px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s}
+@media (hover:none){#leaf{display:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(247,241,230,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;text-decoration:none}
+.logo span{color:var(--clay)}
+.navlinks{display:flex;gap:26px;align-items:center}
+.navlinks a{text-decoration:none;font-size:15px;color:var(--muted);font-weight:500}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--clay);color:#fff;box-shadow:0 8px 20px -8px rgba(200,85,61,.6)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--paper);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--clay)}
+.navlinks .btn{padding:9px 16px;font-size:14px}
+@media(max-width:720px){.navlinks a:not(.btn){display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero .lead{margin:22px 0 32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.photo-card{position:relative;justify-self:center}
+.photo{width:min(340px,78vw);aspect-ratio:4/5;border-radius:200px 200px 26px 26px;overflow:hidden;background:linear-gradient(160deg,var(--sage-soft),var(--clay-soft));box-shadow:var(--shadow);position:relative}
+.photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.photo .initial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:120px;color:rgba(43,38,34,.25)}
+.float-chip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;animation:bob 6s ease-in-out infinite}
+.float-chip b{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--clay)}
+.float-chip.c1{left:-46px;top:16%}
+.float-chip.c2{right:-38px;bottom:14%;animation-delay:-3s}
+.float-chip.c2 b{color:var(--river)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.photo-card{order:-1}.float-chip.c1{left:-10px}.float-chip.c2{right:-10px}}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{font-family:'Fraunces',serif;font-size:30px;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* thread */
+.thread{position:relative;max-width:720px;margin:48px auto 0}
+.thread::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.thread .line-fill{position:absolute;left:27px;top:20px;width:2px;height:0;background:linear-gradient(var(--clay),var(--river));transition:height .2s linear}
+.post{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;margin-bottom:22px;opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.post.in{opacity:1;transform:none}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--clay);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;position:relative;z-index:2;border:4px solid var(--cream);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bubble{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 0 rgba(0,0,0,.02);transition:transform .25s,box-shadow .25s}
+.bubble:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta b{color:var(--ink)}
+.step{background:var(--sand);border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}
+.bubble h3{font-size:22px;margin-bottom:8px}
+.bubble p{color:#4A423B;margin-bottom:10px}
+.bubble ul{padding-left:18px;color:#4A423B;margin-bottom:10px}
+.bubble li{margin-bottom:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sage-soft);color:#3F5E45;font-weight:500}
+.tag.c{background:var(--clay-soft);color:#8E3624}
+.tag.r{background:var(--river-soft);color:#285866}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px;font-size:13px;font-weight:700}
+.flow span{background:var(--cream);border:1px dashed var(--line);border-radius:10px;padding:6px 10px}
+.flow i{font-style:normal;color:var(--clay)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kpi{background:var(--cream);border-radius:12px;padding:10px;text-align:center}
+.kpi b{font-family:'Fraunces',serif;font-size:20px;display:block}
+.kpi small{font-size:11.5px;color:var(--muted)}
+.pending{color:var(--muted);font-style:italic;font-size:14px}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.pillar{border-radius:12px;padding:10px 12px;font-size:14px}
+.pillar b{display:block;font-size:14.5px}
+.bubble a.inline{color:var(--clay);font-weight:700}
+
+/* reels */
+.reel-rail{display:flex;gap:16px;overflow-x:auto;padding:30px 4px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel-rail::-webkit-scrollbar{display:none}
+.reel-tile{flex:0 0 190px;aspect-ratio:9/16;border-radius:20px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;box-shadow:var(--shadow);transition:transform .3s}
+.reel-tile:hover{transform:translateY(-6px) rotate(-1deg)}
+.reel-tile video,.reel-tile .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-tile .poster{padding-right:52px;font-size:22px}
+.reel-tile .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,14,10,.75))}
+.reel-tile .cap{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-weight:700;font-size:14px;line-height:1.3}
+.reel-tile .play{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center}
+.poster{display:flex;align-items:flex-start;justify-content:flex-start;padding:18px;font-family:'Fraunces',serif;color:rgba(255,255,255,.95);font-size:26px;line-height:1.1;background-size:200% 200%;animation:shift 9s ease infinite}
+@keyframes shift{50%{background-position:100% 100%}}
+.reel-note{font-size:13px;color:var(--muted)}
+
+/* reel viewer */
+#viewer{position:fixed;inset:0;z-index:90;background:rgba(18,13,10,.94);display:none}
+#viewer.open{display:block}
+#viewer .stack{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.vreel{height:100vh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;padding:20px 0}
+.vframe{height:min(88vh,780px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vframe video,.vframe .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vframe .poster{font-size:34px;padding:28px}
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.vcap b{display:block;font-size:17px;margin-bottom:4px}
+.vcap small{opacity:.8}
+.vcount{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.vprog{position:absolute;top:0;left:0;height:3px;background:var(--clay);width:0}
+.vbtns{position:fixed;top:18px;right:18px;display:flex;gap:10px;z-index:95}
+.vbtns button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;backdrop-filter:blur(6px)}
+.vhint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:13px;z-index:95}
+
+/* toolkit */
+.marquee{overflow:hidden;margin-top:36px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:12px;width:max-content;animation:slide 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.chip{padding:12px 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:500;white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .25s}
+.skill:hover{transform:translateY(-4px)}
+.skill .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.skill h3{font-size:20px;margin-bottom:6px}
+.skill p{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact-card{background:var(--ink);color:var(--cream);border-radius:30px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.contact-card h2{font-size:clamp(32px,4.5vw,52px)}
+.contact-card h2 em{color:var(--gold);font-style:italic}
+.contact-card p{color:#CFC4B6;margin:14px 0 26px}
+.clist{display:flex;flex-direction:column;gap:12px}
+.clink{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-decoration:none;transition:background .2s}
+.clink:hover{background:rgba(255,255,255,.12)}
+.clink .ci{width:38px;height:38px;border-radius:10px;background:var(--clay);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.clink small{display:block;color:#A99D8F;font-size:12px}
+@media(max-width:860px){.contact-card{grid-template-columns:1fr;padding:34px 24px}}
+footer{position:relative;z-index:2;text-align:center;padding:30px 0 40px;color:var(--muted);font-size:14px}
+
+/* agent */
+#agentBtn{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:12px 18px 12px 12px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
+#agentBtn:hover{transform:translateY(-3px)}
+@media(max-width:600px){#agentBtn{padding:10px}#agentBtn span:last-child{display:none}}
+#agentBtn .orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD9A8,var(--clay) 60%,#8E3624);position:relative}
+#agentBtn .orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--clay);animation:pulse 2.2s infinite}
+@keyframes pulse{to{transform:scale(1.5);opacity:0}}
+#agent{position:fixed;right:22px;bottom:90px;z-index:80;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 130px));background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(60,40,20,.45);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,.9,.3,1.2);transform-origin:bottom right}
+#agent.open{transform:none;opacity:1;pointer-events:auto}
+.ahead{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--cream);border-bottom:1px solid var(--line)}
+.ahead .orb{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD9A8,var(--clay) 60%,#8E3624);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+.ahead b{display:block;font-family:'Fraunces',serif;font-size:17px}
+.ahead small{color:var(--sage);font-size:12px;font-weight:700}
+.ahead button{margin-left:auto;font-size:20px;color:var(--muted)}
+.amsgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.bot{background:var(--cream);border-bottom-left-radius:4px}
+.msg.me{background:var(--clay);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;background:var(--paper)}
+.quick button:hover{background:var(--clay);color:#fff}
+.ainput{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ainput input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;background:var(--cream);outline:none}
+.ainput input:focus{border-color:var(--clay)}
+.ainput button{width:42px;height:42px;border-radius:50%;background:var(--clay);color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.post{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<canvas id="water" aria-hidden="true"></canvas>
+<svg id="leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M27 4C14 4 5 11 5 21c0 3 1 5 2 6l1-1c1-6 6-11 12-14-5 4-9 8-11 15 2 1 4 1 6 1 10 0 14-10 12-24z" fill="#6B8F71"/><path d="M8 26c3-7 7-11 12-14" stroke="#4E6E54" stroke-width="1.2" fill="none"/></svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Sajiya<span>.</span></a>
+    <div class="navlinks">
+      <a href="#thread">Work</a>
+      <a href="#reels">Reels</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="btn btn-primary" data-open-agent>Say hi 👋</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Social media · SEO · Meta ads · Web</div>
+        <h1>Hi, I'm Sajiya.<br>I turn <em>scrolls</em> into bookings.</h1>
+        <p class="lead">I build content systems that grow brands on Instagram and Google: reels, SEO blogs, ads and the websites behind them. Right now I'm doing it for Trip Trek India, a Himalayan trekking company.</p>
+        <div class="hero-ctas">
+          <a href="#thread" class="btn btn-primary">Read my work thread ↓</a>
+          <button class="btn btn-ghost" data-open-agent>Talk to my assistant</button>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="photo">
+          <img id="heroPhoto" src="assets/photo.jpg" alt="Portrait of Sajiya" onerror="this.remove()">
+          <div class="initial">S</div>
+        </div>
+        <div class="float-chip c1"><b>391K</b>accounts reached in 30 days</div>
+        <div class="float-chip c2"><b>4</b>content pillars</div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="391" data-suffix="K">0</b><span>accounts reached in 30 days (@trip.trekindia)</span></div>
+      <div class="stat"><b data-count="3527">0</b><span>followers at start, growing towards 8K</span></div>
+      <div class="stat"><b data-count="4">0</b><span>content pillars: save, share, trust, leads</span></div>
+      <div class="stat"><b data-count="6" data-suffix="+">0</b><span>SEO blogs live on triptrekindia.in</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Move your cursor — it's a river</div>
+</section>
+
+<!-- THREAD -->
+<section id="thread">
+  <div class="wrap">
+    <div class="eyebrow">The Trip Trek India thread</div>
+    <h2 style="font-size:clamp(32px,4.5vw,50px)">What I built, post by post 🧵</h2>
+    <p class="lead" style="margin-top:12px">From a competitor audit to Meta ads, here's how I'm building Trip Trek India's online presence, one step at a time.</p>
+
+    <div class="thread" id="threadList">
+      <div class="line-fill" id="lineFill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section id="reels" style="background:linear-gradient(180deg,transparent,var(--sand) 30%,var(--sand) 70%,transparent)">
+  <div class="wrap">
+    <div class="eyebrow">Reels & animated content</div>
+    <h2 style="font-size:clamp(32px,4.5vw,50px)">Tap a reel. Keep scrolling.</h2>
+    <p class="lead" style="margin-top:12px">Click any reel to open a thread of them, playing one after another, just like on Instagram.</p>
+    <div class="reel-rail" id="reelRail"></div>
+    <p class="reel-note">Swipe sideways for more →</p>
+  </div>
+</section>
+
+<div id="viewer" role="dialog" aria-label="Reels">
+  <div class="stack" id="vstack"></div>
+  <div class="vbtns">
+    <button id="vmute" aria-label="Toggle sound">🔇</button>
+    <button id="vclose" aria-label="Close">✕</button>
+  </div>
+  <div class="vhint">Scroll for the next reel ↓</div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">What I do</div>
+    <h2 style="font-size:clamp(32px,4.5vw,50px)">One person, the whole funnel.</h2>
+    <div class="skills">
+      <div class="skill reveal"><div class="ic" style="background:var(--clay-soft)">📱</div><h3>Instagram growth</h3><p>Content pillars, reels, stories, broadcast channels and comment-to-DM keyword campaigns that turn reach into enquiries.</p></div>
+      <div class="skill reveal"><div class="ic" style="background:var(--sage-soft)">🔎</div><h3>SEO content</h3><p>Keyword research, search-intent mapping and long-form blogs with FAQs, schema and internal links, shipped straight to the live site.</p></div>
+      <div class="skill reveal"><div class="ic" style="background:var(--river-soft)">🎯</div><h3>Meta ads</h3><p>Campaign setup, audience testing and creative testing, tracked through cost per lead, CTR and ROAS.</p></div>
+      <div class="skill reveal"><div class="ic" style="background:var(--sand)">🎬</div><h3>Reels & animation</h3><p>Hook-first scripts, beat-synced edits and animated explainers designed for saves and shares.</p></div>
+      <div class="skill reveal"><div class="ic" style="background:var(--clay-soft)">🌐</div><h3>Websites</h3><p>Fast, SEO-ready websites deployed on Netlify, with blogs, trip pages and booking flows.</p></div>
+      <div class="skill reveal"><div class="ic" style="background:var(--sage-soft)">🤖</div><h3>AI & automation</h3><p>AI-assisted workflows with Claude, Gemini and Make.com, plus API and MCP connectors that link Notion, GitHub and ad tools.</p></div>
+    </div>
+    <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Let's work together</div>
+        <h2>Got a brand that needs to <em>grow?</em></h2>
+        <p>Tell me about it. My assistant will take your details and pass them straight to me on WhatsApp or email.</p>
+        <button class="btn btn-primary" data-open-agent>Start a conversation →</button>
+      </div>
+      <div class="clist" id="clist"></div>
+    </div>
+  </div>
+</section>
+
+<footer>Made with care by Sajiya · <span id="yr"></span></footer>
+
+<!-- AGENT -->
+<button id="agentBtn" data-open-agent aria-label="Open Sajiya's assistant"><span class="orb"></span><span>Ask my assistant</span></button>
+<div id="agent" role="dialog" aria-label="Sajiya's assistant">
+  <div class="ahead">
+    <div class="orb"></div>
+    <div><b>Sajiya's assistant</b><small>● Online · replies instantly</small></div>
+    <button id="aclose" aria-label="Close">✕</button>
+  </div>
+  <div class="amsgs" id="amsgs"></div>
+  <form class="ainput" id="aform" autocomplete="off">
+    <input id="ainput" placeholder="Type a message…" aria-label="Message">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script>
+/* ========= EDIT YOUR DETAILS HERE ========= */
+const CONFIG = {
+  name: "Sajiya",
+  email: "50999safkhan@gmail.com",
+  phone: "+91 83830 42025",
+  whatsapp: "918383042025",
+  linkedin: "",          // paste your LinkedIn profile URL here, e.g. "https://www.linkedin.com/in/your-name"
+  instagram: "https://www.instagram.com/trip.trekindia/",
+  // Meta ads results: fill these in when you have them (leave "" to hide the numbers)
+  ads: { roas: "", cpl: "", ctr: "" },
+  // Reels: put your videos in assets/reels/ with these file names (MP4, vertical 9:16).
+  // If a video file is missing, an animated cover is shown instead.
+  reels: [
+    { file:"reel-1.mp4", title:"12,500 ft of snow, for less than a Goa weekend", tag:"Promotional · Kedarkantha", grad:"#3E7C8C,#9CC3CC" },
+    { file:"reel-2.mp4", title:"First winter trek? Don't pack these 5 mistakes", tag:"Educational · Packing", grad:"#C8553D,#E9A27A" },
+    { file:"reel-3.mp4", title:"Respect the trail: the Maggi wrapper at 3,000 m", tag:"Educational · Leave no trace", grad:"#6B8F71,#B7CDB3" },
+    { file:"reel-4.mp4", title:"December & NYE batches are filling fast", tag:"Promotional · Batches", grad:"#D9A441,#F0CF8C" },
+    { file:"reel-5.mp4", title:"Monday after a trek, still smelling of woodsmoke", tag:"Relatable · Trending", grad:"#8E3624,#C8553D" },
+    { file:"reel-6.mp4", title:"Real snow line this week, not a 2022 reel", tag:"Social proof · Trek lead", grad:"#285866,#3E7C8C" },
+    { file:"reel-7.mp4", title:"Kedarkantha summit height? Quiz time", tag:"Engaging · Quiz", grad:"#4E6E54,#6B8F71" },
+    { file:"reel-8.mp4", title:"Comment KEDAR for dates + itinerary", tag:"Lead · Comment-to-DM", grad:"#C8553D,#D9A441" },
+    { file:"reel-9.mp4", title:"Solo trip? Strangers become family", tag:"Social proof · Community", grad:"#6E645B,#B8A48C" },
+    { file:"reel-10.mp4", title:"Triund at night: a sky full of stars", tag:"Relatable · Camping", grad:"#2B2622,#3E7C8C" }
+  ]
+};
+/* ========================================== */
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- THREAD POSTS ---------- */
+const ads = CONFIG.ads;
+const adKpis = (ads.roas||ads.cpl||ads.ctr)
+  ? `<div class="kpis">${ads.roas?`<div class="kpi"><b>${ads.roas}</b><small>ROAS</small></div>`:''}${ads.cpl?`<div class="kpi"><b>${ads.cpl}</b><small>Cost per lead</small></div>`:''}${ads.ctr?`<div class="kpi"><b>${ads.ctr}</b><small>CTR</small></div>`:''}</div>`
+  : `<p class="pending">Results are being tracked and will be added here soon.</p>`;
+
+const POSTS = [
+ {t:"Started with research, not posting", tags:[["Strategy","c"],["Competitor audit",""]],
+  b:`<p>Before making a single reel, I audited the big Himalayan trekking brands and youth travel pages.</p>
+     <p><b>The gap I found:</b> big brands post formal, text-heavy guides, and generic travel pages use over-edited stock visuals. Almost nobody talks to first-time Gen Z trekkers in relatable Hinglish about solo-travel nerves and winter prep. That became our angle.</p>`},
+ {t:"Built a 4-pillar content system", tags:[["Content strategy","c"]],
+  b:`<p>Every post maps to one of four goals, so the feed balances reach, trust and enquiries.</p>
+     <div class="pillars">
+      <div class="pillar" style="background:var(--sage-soft)"><b>📚 Educational</b>Built to get saved</div>
+      <div class="pillar" style="background:var(--clay-soft)"><b>😂 Relatable</b>Built to get shared</div>
+      <div class="pillar" style="background:var(--river-soft)"><b>⭐ Social proof</b>Built for trust</div>
+      <div class="pillar" style="background:var(--sand)"><b>🎯 Promotional</b>Built for leads</div>
+     </div>`},
+ {t:"Gave the brand a voice and a look", tags:[["Branding",""],["Canva",""]],
+  b:`<p>Set a colour palette, an "anti-AI" editorial direction (real snow, real people, no stock gloss) and a warm, Hinglish tone of voice, then turned it all into reusable Canva templates.</p>`},
+ {t:"Ran everything from one Notion hub", tags:[["Notion","r"],["Content calendar",""]],
+  b:`<p>Built a central content calendar in Notion: daily reels, stories, captions, CTAs and the KPI for each post, all planned around open trek batches.</p>`},
+ {t:"Reels that start conversations", tags:[["Reels","c"],["Animation","c"]],
+  b:`<p>Scripted hook-first reels, beat-synced keyword edits and a 45-second gamified reel. Captions end in comment keywords like <b>"Comment KEDAR"</b>, which trigger a DM with dates and the itinerary.</p>
+     <p><a href="#reels" class="inline">Watch the reels thread →</a></p>`},
+ {t:"An SEO blog pipeline that ships daily", tags:[["SEO","r"],["Claude AI","r"],["GitHub",""]],
+  b:`<p>Set up a workflow that takes a blog from idea to live page:</p>
+     <div class="flow"><span>Keyword research</span><i>→</i><span>AI draft</span><i>→</i><span>SEO audit</span><i>→</i><span>GitHub merge</span><i>→</i><span>Live on Netlify</span></div>
+     <p>Topics include winter trek guides, trek comparisons, budget breakdowns and safety guides. Each has SEO titles, meta descriptions, FAQs with schema and internal links.</p>
+     <p><a href="https://triptrekindia.in/blog.html" target="_blank" rel="noopener" class="inline">Read the live blogs on triptrekindia.in →</a></p>`},
+ {t:"Meta ads: making every rupee count", tags:[["Meta ads","c"],["ROAS",""],["CTR",""]],
+  b:`<p>Working on Meta ad campaigns for trek batches: testing audiences and creatives, and tracking cost per lead, CTR and ROAS to put more budget behind what works.</p>${adKpis}`},
+ {t:"Websites, APIs and MCP connectors", tags:[["Web","r"],["APIs","r"],["MCP","r"],["Make.com",""]],
+  b:`<p>Worked on the Trip Trek India website on Netlify and prototyped automations with Make.com and Google Gemini.</p>
+     <p>I also use AI tools with MCP connectors linked to Notion, GitHub and ad platforms, so research, writing and publishing happen in one flow.</p>`},
+ {t:"Relaunched the Instagram broadcast channel", tags:[["Community",""],["Instagram","c"]],
+  b:`<p>Brought the broadcast channel back with batch drops, polls ("Kedarkantha, Chopta, Kasol or Triund?") and reply keywords, so followers get trip dates before anyone else.</p>`},
+ {t:"Measuring what matters next", tags:[["Analytics",""],["Instagram Insights",""]],
+  b:`<p>The account reached <b>391K accounts in 30 days</b>, starting from 3,527 followers, with a target of 8K.</p>
+     <p>Now tracking blog URLs and search impressions, broadcast channel growth and comment-keyword DM leads every two weeks.</p>`}
+];
+const list = $('#threadList');
+const avatarHTML = () => `<div class="avatar"><img src="assets/photo.jpg" alt="" onerror="this.remove()">S</div>`;
+POSTS.forEach((p,i)=>{
+  const el=document.createElement('div'); el.className='post';
+  el.innerHTML=`${avatarHTML()}<div class="bubble"><div class="meta"><b>${CONFIG.name}</b><span>@ Trip Trek India</span><span class="step">${i+1}/${POSTS.length}</span></div><h3>${p.t}</h3>${p.b}<div class="tags">${p.tags.map(([n,c])=>`<span class="tag ${c}">${n}</span>`).join('')}</div></div>`;
+  list.appendChild(el);
+});
+
+/* ---------- REVEAL + COUNTERS + THREAD LINE ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.post,.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const el=e.target, end=+el.dataset.count, suf=el.dataset.suffix||'';
+  if(reduce){el.textContent=end.toLocaleString('en-IN')+suf;return;}
+  let t0=null; const step=ts=>{t0??=ts; const k=Math.min(1,(ts-t0)/1400); el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-IN')+suf; if(k<1) requestAnimationFrame(step);}; requestAnimationFrame(step);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+const fill=$('#lineFill');
+function updateLine(){ const r=list.getBoundingClientRect(); const h=Math.max(0,Math.min(r.height-40, innerHeight*0.7 - r.top)); fill.style.height=h+'px'; }
+addEventListener('scroll',()=>{ updateLine(); $('#nav').classList.toggle('scrolled',scrollY>30); },{passive:true});
+updateLine();
+
+/* ---------- WATER RIPPLES + LEAF CURSOR ---------- */
+const cv=$('#water'), ctx=cv.getContext('2d'); let W,H,DPR=Math.min(2,devicePixelRatio||1);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);} size(); addEventListener('resize',size);
+const ripples=[], drifters=[];
+function addRipple(x,y,big){ ripples.push({x,y,r:big?6:2,max:big?150:60+Math.random()*30,a:big?.55:.35,w:big?2.2:1.4}); if(ripples.length>60) ripples.shift(); }
+const leaf=$('#leaf'); let lx=-100,ly=-100,tx=-100,ty=-100,rot=0,last=0,moved=false;
+addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; moved=true; leaf.style.opacity=1;
+  const now=performance.now(); if(!reduce && now-last>70){ addRipple(e.clientX,e.clientY,false); last=now; } },{passive:true});
+addEventListener('pointerdown',e=>{ if(!reduce) addRipple(e.clientX,e.clientY,true); });
+document.addEventListener('mouseleave',()=>leaf.style.opacity=0);
+// gentle falling leaves that land and ripple
+function spawnDrifter(){ drifters.push({x:Math.random()*W,y:-30,vy:.4+Math.random()*.5,sway:Math.random()*6.28,s:.7+Math.random()*.6,rot:Math.random()*360,land:H*(.35+Math.random()*.6)}); }
+const leafPath=new Path2D("M27 4C14 4 5 11 5 21c0 3 1 5 2 6l1-1c1-6 6-11 12-14-5 4-9 8-11 15 2 1 4 1 6 1 10 0 14-10 12-24z");
+function frame(t){
+  ctx.clearRect(0,0,W,H);
+  for(let i=ripples.length-1;i>=0;i--){ const p=ripples[i]; p.r+= (p.max-p.r)*0.045+0.35; p.a*=0.965;
+    ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r*0.42,0,0,Math.PI*2); ctx.strokeStyle=`rgba(62,124,140,${p.a})`; ctx.lineWidth=p.w; ctx.stroke();
+    if(p.r>12){ ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r*0.6,p.r*0.25,0,0,Math.PI*2); ctx.strokeStyle=`rgba(62,124,140,${p.a*0.6})`; ctx.lineWidth=1; ctx.stroke(); }
+    if(p.a<0.02) ripples.splice(i,1); }
+  for(let i=drifters.length-1;i>=0;i--){ const d=drifters[i]; d.y+=d.vy; d.sway+=0.02; d.x+=Math.sin(d.sway)*0.6; d.rot+=Math.sin(d.sway)*0.8;
+    ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(d.rot*Math.PI/180); ctx.scale(d.s*0.6,d.s*0.6); ctx.translate(-16,-16); ctx.globalAlpha=.55; ctx.fillStyle=i%2?'#C8553D':'#6B8F71'; ctx.fill(leafPath); ctx.restore();
+    if(d.y>=d.land){ addRipple(d.x,d.y,true); drifters.splice(i,1); } }
+  if(moved){ lx+=(tx-lx)*0.14; ly+=(ty-ly)*0.14; rot+=((tx-lx)*1.4-rot)*0.1; leaf.style.transform=`translate(${lx-6}px,${ly-6}px) rotate(${rot}deg)`; }
+  requestAnimationFrame(frame);
+}
+if(!reduce){ requestAnimationFrame(frame); setInterval(()=>{ if(drifters.length<6 && !document.hidden) spawnDrifter(); },2600); }
+
+/* ---------- REELS ---------- */
+const rail=$('#reelRail');
+function mediaHTML(r,i){ return `<video muted playsinline loop preload="metadata" src="assets/reels/${r.file}" onerror="this.remove()"></video><div class="poster" style="background-image:linear-gradient(135deg,${r.grad})">${r.title}</div>`; }
+CONFIG.reels.forEach((r,i)=>{
+  const t=document.createElement('div'); t.className='reel-tile'; t.tabIndex=0;
+  t.innerHTML=`${mediaHTML(r,i)}<div class="shade"></div><div class="play">▶</div><div class="cap">${r.tag}</div>`;
+  // video sits above poster once it loads
+  const v=t.querySelector('video'); v.style.zIndex=1; v.addEventListener('loadeddata',()=>{ if(!reduce) v.play().catch(()=>{}); });
+  t.addEventListener('click',()=>openViewer(i)); t.addEventListener('keydown',e=>{if(e.key==='Enter')openViewer(i)});
+  rail.appendChild(t);
+});
+const viewer=$('#viewer'), vstack=$('#vstack'); let muted=true;
+CONFIG.reels.forEach((r,i)=>{
+  const s=document.createElement('div'); s.className='vreel'; s.dataset.i=i;
+  s.innerHTML=`<div class="vframe"><div class="poster" style="background-image:linear-gradient(135deg,${r.grad})">${r.title}</div><video muted playsinline preload="none" data-src="assets/reels/${r.file}" style="z-index:1"></video><div class="vprog"></div><div class="vcount">${i+1} / ${CONFIG.reels.length}</div><div class="vcap" style="z-index:2"><b>${r.title}</b><small>${r.tag} · @trip.trekindia</small></div></div>`;
+  vstack.appendChild(s);
+});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{
+  const s=e.target, v=s.querySelector('video'), bar=s.querySelector('.vprog');
+  const hasVideo=()=>v && v.isConnected && v.duration>0;
+  const coverTimer=()=>{ bar.style.transition='none'; bar.style.width='0'; requestAnimationFrame(()=>{ bar.style.transition='width 6s linear'; bar.style.width='100%'; });
+    clearTimeout(s._t); s._t=setTimeout(()=>{ if(!hasVideo()) next(s); },6000); };
+  if(e.isIntersecting){
+    if(v){ if(!v.src){ v.src=v.dataset.src; v.onerror=()=>v.remove(); }
+      v.muted=muted; try{v.currentTime=0;}catch(_){} v.play().catch(()=>{});
+      v.ontimeupdate=()=>{ if(v.duration){ bar.style.transition='none'; bar.style.width=(v.currentTime/v.duration*100)+'%'; } };
+      v.onended=()=>next(s); }
+    coverTimer();
+  } else { if(v&&v.isConnected) v.pause(); clearTimeout(s._t); bar.style.transition='none'; bar.style.width='0'; }
+}),{root:vstack,threshold:.7});
+document.querySelectorAll('.vreel').forEach(s=>vio.observe(s));
+function next(s){ const n=s.nextElementSibling; if(n && viewer.classList.contains('open')) n.scrollIntoView({behavior:'smooth'}); }
+function openViewer(i){ viewer.classList.add('open'); document.body.style.overflow='hidden'; vstack.children[i].scrollIntoView({behavior:'instant'}); }
+function closeViewer(){ viewer.classList.remove('open'); document.body.style.overflow=''; vstack.querySelectorAll('video').forEach(v=>v.pause()); }
+$('#vclose').onclick=closeViewer; addEventListener('keydown',e=>{ if(e.key==='Escape'){closeViewer(); closeAgent();} });
+$('#vmute').onclick=()=>{ muted=!muted; $('#vmute').textContent=muted?'🔇':'🔊'; vstack.querySelectorAll('video').forEach(v=>v.muted=muted); };
+
+/* ---------- TOOLKIT MARQUEE ---------- */
+const tools=["Instagram Insights","Meta Ads Manager","Canva","Notion","Claude AI","Google Gemini","Make.com","Google Sheets","SEO","Netlify","GitHub","MCP connectors","APIs","Reels editing","Copywriting","Hinglish content"];
+$('#marquee').innerHTML=[...tools,...tools].map(t=>`<span class="chip">${t}</span>`).join('');
+
+/* ---------- CONTACT LINKS ---------- */
+const links=[
+  {ic:"✉️",l:"Email",v:CONFIG.email,h:`mailto:${CONFIG.email}`},
+  {ic:"📞",l:"Phone",v:CONFIG.phone,h:`tel:${CONFIG.phone.replace(/\s/g,'')}`},
+  {ic:"💬",l:"WhatsApp",v:"Chat with me",h:`https://wa.me/${CONFIG.whatsapp}`},
+  CONFIG.linkedin?{ic:"in",l:"LinkedIn",v:"Connect with me",h:CONFIG.linkedin}:null
+].filter(Boolean);
+$('#clist').innerHTML=links.map(x=>`<a class="clink" href="${x.h}" ${x.h.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="ci">${x.ic}</span><span><small>${x.l}</small>${x.v}</span></a>`).join('');
+
+/* ---------- AGENT ---------- */
+const agent=$('#agent'), msgs=$('#amsgs'), form=$('#aform'), input=$('#ainput');
+let state='start', lead={name:'',need:'',msg:''}, started=false;
+function openAgent(){ agent.classList.add('open'); if(!started){ started=true; greet(); } setTimeout(()=>input.focus(),300); }
+function closeAgent(){ agent.classList.remove('open'); }
+document.querySelectorAll('[data-open-agent]').forEach(b=>b.addEventListener('click',openAgent));
+$('#aclose').onclick=closeAgent;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function add(html,who='bot'){ const d=document.createElement('div'); d.className='msg '+who; d.innerHTML=html; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d; }
+function bot(html,delay=650){ return new Promise(res=>{ const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(t); msgs.scrollTop=msgs.scrollHeight; setTimeout(()=>{ t.remove(); add(html); res(); },delay); }); }
+function quick(opts){ const d=document.createElement('div'); d.className='quick'; opts.forEach(([label,fn])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>{ d.remove(); add(esc(label),'me'); fn(); }; d.appendChild(b); }); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; }
+async function greet(){
+  await bot(`Hi! 👋 I'm Sajiya's assistant.`,500);
+  await bot(`I can tell you what she does, or pass your message to her directly. What brings you here?`);
+  menu();
+}
+function menu(){ quick([
+  ["Hire her for a project",()=>askName('a project')],
+  ["Internship / job opportunity",()=>askName('a job or internship opportunity')],
+  ["What does she do?",about],
+  ["Just saying hi",()=>askName('saying hi')]
+]); }
+async function about(){
+  await bot(`Sajiya works across the whole digital funnel: <b>Instagram strategy and reels</b>, <b>SEO blogs</b>, <b>Meta ads</b> and <b>websites</b>, with AI tools and automation behind it.`);
+  await bot(`Right now she's growing Trip Trek India, where the Instagram account reached <b>391K accounts in 30 days</b>.`);
+  quick([["See her work",()=>{document.querySelector('#thread').scrollIntoView({behavior:'smooth'}); closeAgent();}],["Get in touch",()=>askName('a project')]]);
+}
+async function askName(need){ lead.need=need; state='name'; await bot(`Lovely. What's your name?`); }
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); const v=input.value.trim(); if(!v) return; input.value=''; add(esc(v),'me');
+  if(state==='name'){ lead.name=v; state='msg'; await bot(`Nice to meet you, ${esc(v.split(' ')[0])}! Tell me a little about what you have in mind.`); }
+  else if(state==='msg'){ lead.msg=v; state='done'; await bot(`Got it. How would you like to send this to Sajiya?`); sendOptions(); }
+  else { await bot(`Thanks! Choose an option below and I'll get it to Sajiya.`); if(state==='done') sendOptions(); else menu(); }
+});
+function sendOptions(){
+  const text=`Hi Sajiya, I'm ${lead.name}. I'm reaching out about ${lead.need}.\n\n${lead.msg}\n\n(Sent from your portfolio)`;
+  const d=document.createElement('div'); d.className='quick';
+  d.innerHTML=`<a class="btn btn-primary" style="padding:9px 14px;font-size:13px" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">💬 Send on WhatsApp</a>
+               <a class="btn btn-ghost" style="padding:9px 14px;font-size:13px" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Hello from '+lead.name)}&body=${encodeURIComponent(text)}">✉️ Send by email</a>`;
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>bot(`Sent your way ✨ Sajiya usually replies within a day.`),400)));
+}
+</script>
+</body>
+</html>
