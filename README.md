@@ -2,9 +2,9 @@
 
 A single-page portfolio built with plain HTML, CSS and JavaScript. No build step.
 
-## Add your photo
-Save your LinkedIn photo as **`assets/photo.jpg`** (square or portrait works best).
-Until you do, the site shows a large "S" instead.
+## Photo
+Your photo is in `assets/photo.jpg` (portrait) and `assets/avatar.jpg` (small round avatar).
+To change it, replace those two files and keep the same names.
 
 ## Add your reels
 Put up to 10 vertical (9:16) MP4 videos in **`assets/reels/`** named
