@@ -1,6 +1,6 @@
 # Sajiya — Portfolio Website
 
-A single-page portfolio built with plain HTML, CSS and JavaScript. No build step.
+A single-page portfolio with a live 3D scene (an icy sea with real waves, ice crystals, snow and a scroll-driven camera), inspired by igloo.inc. Plain HTML, CSS and JavaScript, no build step. The 3D engine (three.js) is bundled in `assets/vendor/`, so the site does not depend on outside servers.
 
 ## Photo
 Your photo is in `assets/photo.jpg` (portrait) and `assets/avatar.jpg` (small round avatar).
