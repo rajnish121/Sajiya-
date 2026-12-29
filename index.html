@@ -82,7 +82,7 @@ h1,h2,h3{font-weight:300;letter-spacing:-.025em;line-height:1.02}
 .rail-prog a.on i{background:var(--glow);border-color:var(--glow);box-shadow:0 0 12px var(--glow)}
 @media(max-width:860px){.rail-prog{display:none}.hud-bottom .clock{display:none}}
 
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,760px);gap:40px;align-items:center}
 .hero h1{font-size:clamp(52px,8vw,112px);margin:6px 0 26px;text-shadow:0 2px 30px rgba(15,18,26,.45)}
 .hero .lead{text-shadow:0 1px 14px rgba(15,18,26,.6)}
 .hero .lead{margin-bottom:34px;font-size:18px}
@@ -294,11 +294,6 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 0 120px;color:
           <a href="#work" class="btn btn-ice">Explore my work</a>
           <button class="btn btn-ghost" data-agent>Talk to my assistant</button>
         </div>
-      </div>
-      <div class="portrait reveal" id="portrait">
-        <img src="assets/photo.png" alt="Portrait of Sajiya" width="816" height="626">
-        <div class="tagline panel t1"><b data-count="391" data-suffix="K">0</b><span class="mono">Reach · 30 days</span></div>
-        <div class="tagline panel t2"><b data-count="4">0</b><span class="mono">Content pillars</span></div>
       </div>
     </div>
     <div class="stats">
@@ -648,7 +643,7 @@ function trackSection(){
 }
 let lastY=scrollY;
 addEventListener('scroll',()=>{ trackSection(); const v=Math.abs(scrollY-lastY); lastY=scrollY; World.boost(Math.min(1.2,v/60));
-  if(scrollY<innerHeight*1.3) $('#portrait').style.translate=`0 ${scrollY*0.16}px`; },{passive:true});
+  },{passive:true});
 trackSection();
 
 function tickClock(){ const t=new Intl.DateTimeFormat('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date()); $('#clock').textContent=`New Delhi · ${t} IST`; }
